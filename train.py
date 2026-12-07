@@ -69,7 +69,7 @@ def main():
     p.add_argument("--n_layer", type=int, default=6)
     p.add_argument("--n_head", type=int, default=6)
     p.add_argument("--n_embd", type=int, default=384)
-    p.add_argument("--dropout", type=float, default=0.2)
+    p.add_argument("--dropout", type=float, default=0.3)  # 0.3 beat 0.2 in v0.1.1 (see README)
     # training
     p.add_argument("--batch_size", type=int, default=64)
     p.add_argument("--max_iters", type=int, default=5000)
@@ -79,6 +79,7 @@ def main():
     p.add_argument("--grad_clip", type=float, default=1.0)
     p.add_argument("--eval_interval", type=int, default=250)
     p.add_argument("--eval_iters", type=int, default=50)
+    p.add_argument("--patience", type=int, default=4, help="stop after this many evals without val improvement (0 = never)")
     p.add_argument("--seed", type=int, default=1337)
     args = p.parse_args()
 
@@ -114,6 +115,7 @@ def main():
         csv.writer(f).writerow(["iter", "train_loss", "val_loss", "lr", "seconds"])
 
     best_val = float("inf")
+    evals_since_best = 0
     start = time.time()
     for step in range(args.max_iters + 1):
         lr = lr_at(step, args)
@@ -123,7 +125,7 @@ def main():
         if step % args.eval_interval == 0 or step == args.max_iters:
             losses = estimate_loss(model, {"train": train_data, "val": val_data}, args, device)
             elapsed = time.time() - start
-            print(f"step {step:5d} | train {losses['train']:.4f} | val {losses['val']:.4f} | lr {lr:.2e} | {elapsed:.0f}s")
+            print(f"step {step:5d} | train {losses['train']:.4f} | val {losses['val']:.4f} | lr {lr:.2e} | {elapsed:.0f}s", flush=True)
             with open(log_path, "a", newline="") as f:
                 csv.writer(f).writerow([step, f"{losses['train']:.4f}", f"{losses['val']:.4f}", f"{lr:.2e}", f"{elapsed:.0f}"])
             if losses["val"] < best_val:
@@ -132,6 +134,12 @@ def main():
                     {"model": model.state_dict(), "config": asdict(cfg), "iter": step, "val_loss": best_val},
                     os.path.join(args.out_dir, "ckpt.pt"),
                 )
+                evals_since_best = 0
+            else:
+                evals_since_best += 1
+                if args.patience and evals_since_best >= args.patience:
+                    print(f"stopping early: val loss hasn't improved for {args.patience} evals", flush=True)
+                    break
         if step == args.max_iters:
             break
 
