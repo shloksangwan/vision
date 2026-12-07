@@ -76,20 +76,22 @@ And go bate fly the war, or that he is left in a name
 Than to peace in my country's hands
 ```
 
-## Roadmap
+## Roadmap (December 2026 to June 2027)
 
 Each step: change one thing, retrain, compare against the previous row, write down what happened.
+Pace: 1-2 hours a day. Long training runs go overnight.
 
-- [x] **v0.1 Baseline.** Character-level GPT from scratch, trains on the Apple GPU (MPS).
-- [ ] **v0.2 Your own BPE tokenizer.** Write byte-pair encoding yourself. Compare models fairly using bits per byte, since loss per token isn't comparable across tokenizers.
-- [ ] **v0.3 Speed.** `F.scaled_dot_product_attention`, bfloat16 autocast, `torch.compile`. Measure tokens per second before and after.
-- [ ] **v0.4 Modern architecture.** RMSNorm, rotary position embeddings (RoPE), SwiGLU, as used in Llama. One change at a time, with an ablation table.
-- [ ] **v0.5 Real data and scale.** Resume-from-checkpoint, a larger dataset (TinyStories or a FineWeb-Edu sample), a 30-50M parameter model.
-- [ ] **v0.6 Fast generation.** KV cache, measured speedup.
-- [ ] **v0.7 Make it follow instructions.** Supervised fine-tuning on a small instruction dataset.
-- [ ] **v0.8 Preference tuning.** DPO on a small preference dataset.
-- [ ] **v0.9 Ship it.** Hugging Face Space demo and a write-up of everything above.
-- [ ] **Side track.** LoRA fine-tune of a small open model (1-3B) for a task in your field, to compare against what you built.
+- [x] **v0.1 Baseline** (done, Dec 7). Character-level GPT from scratch, trains on the Apple GPU (MPS).
+- [ ] **v0.1.1 Fix overfitting** (Dec 8-14). Try higher dropout and a smaller model against the 1.47 baseline.
+- [ ] **v0.2 Your own BPE tokenizer** (Dec 15 - Jan 4). Write byte-pair encoding yourself. Compare models using bits per byte, since loss per token isn't comparable across tokenizers.
+- [ ] **v0.3 Speed and modern architecture** (Jan 5-25). `F.scaled_dot_product_attention`, bfloat16, `torch.compile`, then RMSNorm, RoPE and SwiGLU as in Llama. One change at a time, with a comparison table.
+- [ ] **v0.4 Real data and scale** (Jan 26 - Mar 1). Resume-from-checkpoint, TinyStories, a 30M parameter model. Goal: coherent short stories.
+- [ ] **v0.5 Fast generation** (Mar 2-15). KV cache, measured speedup.
+- [ ] **v0.6 Follow instructions** (Mar 16 - Apr 12). Supervised fine-tuning on a small instruction dataset.
+- [ ] **v1.0 Ship it** (Apr 13 - May 3). Hugging Face Space demo and a write-up of everything above.
+- [ ] **Buffer** (May 4 - June 7). Exams and slipped work come first. If time is left: DPO preference tuning, or a LoRA fine-tune of a small open model for comparison.
+
+Second year: build an operating system.
 
 ## References
 
