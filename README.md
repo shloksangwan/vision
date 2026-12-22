@@ -1,4 +1,4 @@
-# panda
+# vision
 
 A GPT-style language model built from scratch in PyTorch, trained on a MacBook Air (Apple M5, 16 GB).
 No pretrained weights and no high-level model libraries: the tokenizer, the transformer,
